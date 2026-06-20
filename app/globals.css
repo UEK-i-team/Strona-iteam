@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+::selection {
+  background: #00e676;
+  color: #062b16;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes itfloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.it-trans,
+.it-trans * {
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* ---- DARK THEME (attribute on root, native CSS recompute) ---- */
+[data-th="dark"] .pg {
+  background: #16171a !important;
+}
+[data-th="dark"] .nav {
+  background: rgba(22, 23, 26, 0.82) !important;
+  border-color: rgba(255, 255, 255, 0.07) !important;
+}
+[data-th="dark"] .tx {
+  color: #ecece8 !important;
+}
+[data-th="dark"] .mut {
+  color: #a6a6a1 !important;
+}
+[data-th="dark"] .mut2 {
+  color: #80807b !important;
+}
+[data-th="dark"] .surf {
+  background: #1f2025 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+[data-th="dark"] .bd {
+  border-color: rgba(255, 255, 255, 0.11) !important;
+}
+[data-th="dark"] .bds {
+  border-color: rgba(255, 255, 255, 0.07) !important;
+}
+[data-th="dark"] .chip {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+[data-th="dark"] .solid {
+  background: #ecece8 !important;
+  color: #16171a !important;
+}
+[data-th="dark"] .band {
+  background: #111216 !important;
+}
+[data-th="dark"] .bandcard {
+  background: #1f2025 !important;
+}
+[data-th="dark"] .gridcard {
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) !important;
 }
